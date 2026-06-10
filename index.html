@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAAU — Educación sin barreras</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:    #4F8EF7;
+    --blue2:   #76B6FF;
+    --celeste: #DDF0FF;
+    --bg:      #F8FBFF;
+    --text:    #0F172A;
+    --muted:   #64748B;
+    --accent:  #7AD3C2;
+    --white:   #ffffff;
+    --border:  rgba(79,142,247,.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    background: rgba(248,251,255,.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700; font-size: 1.2rem;
+    color: var(--text); letter-spacing: -.5px;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: .875rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 10px;
+    padding: .5rem 1.25rem; font-size: .875rem; font-weight: 600;
+    cursor: pointer; transition: background .2s, transform .15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .nav-cta:hover { background: #3a7be8; transform: translateY(-1px); }
+
+  /* ─── SECTION DEFAULTS ─── */
+  section { padding: 120px 5vw; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    padding-top: 140px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* subtle grid bg */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: .5;
+    pointer-events: none;
+  }
+
+  /* radial glow */
+  #hero::after {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(79,142,247,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left { position: relative; z-index: 1; }
+
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--celeste);
+    border: 1px solid rgba(79,142,247,.3);
+    border-radius: 100px;
+    padding: .35rem 1rem;
+    font-size: .78rem; font-weight: 600; color: var(--blue);
+    letter-spacing: .04em; text-transform: uppercase;
+    margin-bottom: 1.75rem;
+  }
+  .hero-pill .dot {
+    width: 6px; height: 6px;
+    background: var(--blue); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:.5; transform:scale(1.5); }
+  }
+
+  .hero-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .hero-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 12px;
+    padding: .85rem 2rem; font-size: 1rem; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(79,142,247,.35);
+  }
+  .btn-primary:hover { background: #3a7be8; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,142,247,.45); }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    border: 1.5px solid rgba(15,23,42,.15);
+    border-radius: 12px; padding: .85rem 2rem;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all .2s;
+  }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ─── HERO MOCKUP ─── */
+  .hero-right { position: relative; z-index: 1; }
+
+  .mockup-window {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow:
+      0 0 0 1px rgba(15,23,42,.07),
+      0 20px 80px rgba(79,142,247,.15),
+      0 4px 20px rgba(15,23,42,.06);
+    overflow: hidden;
+    transform: perspective(900px) rotateY(-6deg) rotateX(2deg);
+    transition: transform .4s ease;
+    animation: float 6s ease-in-out infinite;
+  }
+  .mockup-window:hover {
+    transform: perspective(900px) rotateY(-2deg) rotateX(1deg);
+  }
+  @keyframes float {
+    0%,100% { transform: perspective(900px) rotateY(-6deg) rotateX(2deg) translateY(0); }
+    50%      { transform: perspective(900px) rotateY(-6deg) rotateX(2deg) translateY(-12px); }
+  }
+
+  .mockup-bar {
+    background: #f1f5f9;
+    padding: .65rem 1rem;
+    display: flex; align-items: center; gap: .5rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-dot.r { background: #fc5b5b; }
+  .mockup-dot.y { background: #fbbf24; }
+  .mockup-dot.g { background: #34d399; }
+  .mockup-title-bar {
+    flex: 1;
+    background: #e8edf3;
+    border-radius: 6px;
+    height: 22px;
+    margin: 0 .5rem;
+    display: flex; align-items: center; padding: 0 .75rem;
+  }
+  .mockup-title-bar span { font-size: .68rem; color: #94a3b8; }
+
+  .mockup-body { padding: 1.5rem; background: #fff; min-height: 360px; }
+
+  .mockup-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .mockup-header-left { font-family: 'Sora', sans-serif; font-size: .9rem; font-weight: 700; color: var(--text); }
+  .live-badge {
+    display: flex; align-items: center; gap: .35rem;
+    background: rgba(122,211,194,.15); border: 1px solid rgba(122,211,194,.4);
+    border-radius: 100px; padding: .2rem .7rem;
+    font-size: .7rem; font-weight: 700; color: #2db9a3; letter-spacing: .04em;
+  }
+  .live-badge .live-dot {
+    width: 5px; height: 5px; background: #2db9a3; border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  .transcript-area {
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    min-height: 200px;
+    font-size: .82rem;
+    line-height: 1.8;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+  .transcript-line { margin-bottom: .35rem; }
+  .transcript-line .speaker { font-weight: 700; color: var(--blue); margin-right: .4rem; }
+  .transcript-line .ts { font-size: .7rem; color: var(--muted); margin-right: .4rem; }
+  .cursor {
+    display: inline-block;
+    width: 2px; height: 1em;
+    background: var(--blue);
+    animation: blink .9s step-end infinite;
+    vertical-align: text-bottom;
+  }
+  @keyframes blink { 0%,100% {opacity:1;} 50% {opacity:0;} }
+
+  .mockup-footer {
+    display: flex; align-items: center; gap: .75rem;
+    margin-top: 1rem;
+    padding-top: .75rem;
+    border-top: 1px solid #f1f5f9;
+  }
+  .mockup-input {
+    flex: 1; background: #f1f5f9; border: none;
+    border-radius: 10px; padding: .5rem .9rem;
+    font-size: .8rem; color: var(--muted);
+    outline: none; font-family: 'Inter', sans-serif;
+  }
+  .mockup-send {
+    background: var(--blue); border: none; border-radius: 10px;
+    width: 34px; height: 34px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .mockup-send:hover { background: #3a7be8; }
+  .mockup-send svg { width: 15px; height: 15px; fill: #fff; }
+
+  /* floating badges */
+  .hero-badge {
+    position: absolute;
+    background: #fff;
+    border-radius: 14px;
+    padding: .65rem 1rem;
+    box-shadow: 0 4px 24px rgba(15,23,42,.1);
+    font-size: .78rem; font-weight: 600;
+    display: flex; align-items: center; gap: .5rem;
+    white-space: nowrap;
+  }
+  .hero-badge.b1 { top: -14px; right: 20px; animation: floatB 5s ease-in-out infinite; }
+  .hero-badge.b2 { bottom: 20px; left: -20px; animation: floatB 5s ease-in-out infinite .8s; }
+  .hero-badge .ico { width: 24px; height: 24px; border-radius: 8px; display:flex;align-items:center;justify-content:center; }
+  .hero-badge .ico.blue { background: var(--celeste); }
+  .hero-badge .ico.green { background: rgba(122,211,194,.2); }
+  @keyframes floatB {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  /* ─── PROBLEM SECTION ─── */
+  #problem { background: var(--bg); }
+
+  .section-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    font-weight: 800; letter-spacing: -1px;
+    color: var(--text); line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--muted);
+    line-height: 1.7; max-width: 520px;
+  }
+
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-top: 4rem;
+  }
+  .ba-col { display: flex; flex-direction: column; gap: 1rem; }
+  .ba-heading {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    padding: .45rem 1rem;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: .5rem;
+  }
+  .ba-heading.before { background: #fef2f2; color: #ef4444; }
+  .ba-heading.after  { background: rgba(122,211,194,.15); color: #2db9a3; }
+
+  .ba-item {
+    display: flex; align-items: flex-start; gap: .75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    font-size: .9rem; line-height: 1.5;
+    transition: transform .2s;
+  }
+  .ba-item:hover { transform: translateX(4px); }
+  .ba-item.neg { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+  .ba-item.pos { background: rgba(122,211,194,.1); border: 1px solid rgba(122,211,194,.35); color: #134e4a; }
+
+  .ba-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ba-icon.neg { background: #fee2e2; }
+  .ba-icon.pos { background: rgba(122,211,194,.25); }
+
+  .ba-divider {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: .5rem;
+    padding-top: 3rem;
+  }
+  .ba-divider-line {
+    width: 1px; flex: 1; background: linear-gradient(to bottom, transparent, var(--border), transparent);
+  }
+  .ba-divider-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: .85rem;
+    box-shadow: 0 4px 16px rgba(79,142,247,.3);
+    flex-shrink: 0;
+  }
+
+  /* ─── STATS ─── */
+  #stats {
+    background: linear-gradient(135deg, #f0f8ff 0%, #e8f5ff 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 0;
+  }
+  .stat-item {
+    background: var(--bg);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    transition: background .2s;
+  }
+  .stat-item:hover { background: var(--celeste); }
+  .stat-value {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -2px;
+    line-height: 1;
+    display: block;
+    margin-bottom: .75rem;
+  }
+  .stat-label {
+    font-size: .9rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .stat-desc {
+    font-size: .82rem; color: #94a3b8; margin-top: .25rem;
+  }
+  #stats .section-title { text-align: center; }
+  #stats .section-label { text-align: center; display: block; }
+
+  /* ─── PHONE SCROLL SECTION ─── */
+  #student-exp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .phone-wrap {
+    position: relative;
+    display: flex; justify-content: center;
+  }
+  .phone-device {
+    width: 260px;
+    background: #fff;
+    border-radius: 40px;
+    box-shadow:
+      0 0 0 8px #1e293b,
+      0 0 0 10px #334155,
+      0 30px 80px rgba(15,23,42,.25);
+    overflow: hidden;
+    position: relative;
+    transition: transform .3s;
+    animation: float 7s ease-in-out infinite;
+  }
+  .phone-notch {
+    width: 100px; height: 24px;
+    background: #1e293b;
+    border-radius: 0 0 20px 20px;
+    margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+  .phone-screen {
+    background: var(--bg);
+    padding: 1rem;
+    min-height: 500px;
+  }
+  .phone-screen-header {
+    font-family: 'Sora', sans-serif;
+    font-size: .85rem; font-weight: 700;
+    color: var(--text); margin-bottom: .75rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .phone-screen-header .status { font-size: .7rem; color: var(--accent); font-weight: 600; }
+
+  .phone-tab-bar {
+    display: flex; gap: .35rem;
+    margin-bottom: .75rem;
+  }
+  .phone-tab {
+    flex: 1; padding: .35rem .5rem;
+    border-radius: 8px;
+    font-size: .65rem; font-weight: 600;
+    text-align: center; cursor: pointer;
+    color: var(--muted); background: transparent;
+    transition: all .2s; border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .phone-tab.active {
+    background: var(--blue); color: #fff;
+    box-shadow: 0 2px 8px rgba(79,142,247,.4);
+  }
+
+  .phone-content { display: none; }
+  .phone-content.active { display: block; }
+
+  .phone-transcript-line {
+    display: flex; gap: .5rem;
+    margin-bottom: .5rem;
+    font-size: .72rem; line-height: 1.5;
+  }
+  .phone-transcript-line .sp { color: var(--blue); font-weight: 700; min-width: 18px; }
+
+  .phone-chat-msg {
+    margin-bottom: .5rem;
+    font-size: .72rem;
+  }
+  .phone-chat-msg .bubble {
+    display: inline-block;
+    padding: .4rem .7rem;
+    border-radius: 12px;
+    max-width: 80%;
+    line-height: 1.45;
+  }
+  .phone-chat-msg.sent { text-align: right; }
+  .phone-chat-msg .bubble.sent { background: var(--blue); color: #fff; }
+  .phone-chat-msg .bubble.recv { background: #f1f5f9; color: var(--text); }
+  .phone-chat-msg .who { font-size: .62rem; color: var(--muted); margin-bottom: .2rem; }
+
+  .phone-history-item {
+    padding: .5rem .6rem;
+    border-radius: 10px;
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    margin-bottom: .4rem;
+    font-size: .72rem;
+  }
+  .phone-history-item .date { color: var(--blue); font-weight: 700; margin-bottom: .1rem; }
+  .phone-history-item .subject { color: var(--text); font-weight: 600; }
+  .phone-history-item .dur { color: var(--muted); font-size: .65rem; }
+
+  .phone-export-item {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .5rem .65rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    margin-bottom: .4rem;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  .phone-export-item:hover { border-color: var(--blue); }
+  .phone-export-item .ext { font-size: .68rem; font-weight: 700; color: var(--blue); min-width: 36px; }
+  .phone-export-item .fname { font-size: .72rem; color: var(--text); }
+  .phone-export-btn {
+    margin-left: auto;
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 6px;
+    padding: .2rem .45rem; font-size: .6rem; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .exp-right { }
+  .exp-steps { display: flex; flex-direction: column; gap: 2rem; margin-top: 2.5rem; }
+  .exp-step {
+    display: flex; gap: 1.25rem;
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    transition: background .2s;
+    border: 1.5px solid transparent;
+  }
+  .exp-step:hover, .exp-step.active {
+    background: var(--celeste);
+    border-color: rgba(79,142,247,.25);
+  }
+  .exp-step-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 10px; background: var(--celeste);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem; color: var(--blue);
+    transition: background .2s, color .2s;
+  }
+  .exp-step.active .exp-step-num { background: var(--blue); color: #fff; }
+  .exp-step-text h4 { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: .3rem; }
+  .exp-step-text p  { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── ECOSYSTEM ─── */
+  #ecosystem { background: var(--bg); text-align: center; }
+  .eco-diagram {
+    position: relative;
+    width: 600px; height: 500px;
+    margin: 3rem auto 0;
+  }
+  .eco-node {
+    position: absolute;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: .8rem 1.25rem;
+    font-size: .82rem; font-weight: 700;
+    color: var(--text);
+    box-shadow: 0 4px 20px rgba(15,23,42,.06);
+    display: flex; align-items: center; gap: .5rem;
+    transition: transform .2s, box-shadow .2s;
+    white-space: nowrap;
+  }
+  .eco-node:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(79,142,247,.15); }
+  .eco-node .node-ico { width: 28px; height: 28px; border-radius: 8px; display:flex;align-items:center;justify-content:center; }
+  .eco-node.center {
+    background: linear-gradient(135deg, var(--blue), var(--blue2));
+    color: #fff; border: none;
+    padding: 1.25rem 2rem;
+    border-radius: 20px;
+    font-size: 1rem;
+    box-shadow: 0 8px 40px rgba(79,142,247,.4);
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Sora', sans-serif;
+  }
+  .eco-node.center:hover { transform: translate(-50%, -55%); }
+
+  /* SVG lines */
+  .eco-svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  /* ─── ARCHITECTURE ─── */
+  #architecture { background: linear-gradient(180deg, #f0f8ff 0%, var(--bg) 100%); }
+  .arch-timeline {
+    position: relative;
+    max-width: 540px;
+    margin: 3rem auto 0;
+  }
+  .arch-line {
+    position: absolute;
+    left: 30px; top: 20px; bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), var(--accent));
+    border-radius: 2px;
+  }
+  .arch-step {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .arch-dot {
+    width: 60px; height: 60px; flex-shrink: 0;
+    border-radius: 16px;
+    background: #fff;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    transition: border-color .2s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(15,23,42,.06);
+  }
+  .arch-step:hover .arch-dot { border-color: var(--blue); box-shadow: 0 4px 24px rgba(79,142,247,.2); }
+  .arch-dot svg { width: 26px; height: 26px; }
+  .arch-info h4 { font-family:'Sora',sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: .3rem; }
+  .arch-info p  { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+  .arch-tag {
+    display: inline-block;
+    background: var(--celeste); color: var(--blue);
+    border-radius: 6px; padding: .15rem .6rem;
+    font-size: .72rem; font-weight: 700;
+    margin-right: .35rem; margin-top: .35rem;
+  }
+
+  /* ─── FEATURES ─── */
+  #features { }
+  .features-intro { max-width: 560px; }
+  .accordion-group { margin-top: 3rem; }
+  .accordion-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .accordion-header {
+    width: 100%; text-align: left;
+    background: none; border: none;
+    padding: 1.5rem 0;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: color .2s;
+  }
+  .accordion-header:hover { color: var(--blue); }
+  .accordion-header-left { display: flex; align-items: center; gap: 1rem; }
+  .accordion-num { font-size: .75rem; font-weight: 700; color: var(--blue); min-width: 28px; }
+  .accordion-title { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+  .accordion-arrow {
+    width: 28px; height: 28px;
+    background: var(--celeste); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .25s, background .2s;
+    flex-shrink: 0;
+  }
+  .accordion-item.open .accordion-arrow { transform: rotate(45deg); background: var(--blue); }
+  .accordion-item.open .accordion-arrow svg { stroke: #fff; }
+  .accordion-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease;
+    padding-bottom: 0;
+  }
+  .accordion-item.open .accordion-body { max-height: 400px; padding-bottom: 1.5rem; }
+  .accordion-body-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: .75rem;
+    padding-top: .25rem;
+  }
+  .feature-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: .65rem 1rem;
+    font-size: .85rem; color: var(--text);
+    display: flex; align-items: center; gap: .65rem;
+    transition: border-color .2s;
+  }
+  .feature-pill:hover { border-color: var(--blue); }
+  .feature-pill::before {
+    content: '';
+    width: 6px; height: 6px; flex-shrink: 0;
+    background: var(--blue); border-radius: 50%;
+  }
+
+  /* ─── IMPACT ─── */
+  #impact {
+    background: linear-gradient(135deg, #4F8EF7 0%, #7AD3C2 100%);
+    min-height: 60vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 5vw;
+  }
+  .impact-inner { max-width: 700px; }
+  .impact-label {
+    font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: rgba(255,255,255,.7);
+    margin-bottom: 1.5rem;
+  }
+  .impact-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800; color: #fff;
+    line-height: 1.15; letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+  }
+  .impact-title span { display: block; }
+  .impact-title .light { font-weight: 300; opacity: .9; }
+  .impact-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,.8);
+    line-height: 1.7;
+  }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: #fff;
+    text-align: center;
+    padding: 140px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(79,142,247,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; color: var(--text);
+    letter-spacing: -1.2px;
+    margin-bottom: 1rem;
+  }
+  .cta-sub { font-size: 1.1rem; color: var(--muted); margin-bottom: 2.5rem; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-chips {
+    display: flex; gap: .75rem; justify-content: center;
+    flex-wrap: wrap; margin-top: 2rem;
+  }
+  .cta-chip {
+    background: var(--celeste);
+    color: var(--blue); border-radius: 100px;
+    padding: .35rem 1rem; font-size: .8rem; font-weight: 600;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,.5);
+    padding: 2.5rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .82rem;
+  }
+  footer .f-logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700; color: #fff; font-size: 1rem;
+  }
+  footer .f-logo span { color: var(--blue2); }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-actions { justify-content: center; }
+    .hero-sub { margin: 0 auto 2.5rem; }
+    .hero-right { display: none; }
+    #student-exp { grid-template-columns: 1fr; }
+    .phone-wrap { display: none; }
+    .before-after { grid-template-columns: 1fr; }
+    .ba-divider { display: none; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .eco-diagram { width: 100%; height: auto; position: static; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .eco-node { position: static !important; transform: none !important; }
+    .eco-svg { display: none; }
+    nav .nav-links { display: none; }
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; z-index: 200;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    width: 0%; transition: width .1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>A</span>AU</div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problema</a></li>
+    <li><a href="#student-exp">Estudiantes</a></li>
+    <li><a href="#ecosystem">Ecosistema</a></li>
+    <li><a href="#architecture">Tecnología</a></li>
+    <li><a href="#features">Funciones</a></li>
+  </ul>
+  <button class="nav-cta">Ver Demo</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-pill"><span class="dot"></span> Proyecto universitario · 2025</div>
+    <h1 class="hero-title">
+      La educación debe ser<br>
+      <em>accesible para todos.</em>
+    </h1>
+    <p class="hero-sub">
+      SAAU transforma el audio de cada clase en transcripciones en tiempo real, eliminando las barreras académicas para estudiantes con discapacidad auditiva.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary">Explorar la plataforma</button>
+      <button class="btn-ghost">Ver arquitectura →</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div style="position:relative;">
+      <!-- Badge 1 -->
+      <div class="hero-badge b1">
+        <div class="ico blue">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" stroke="#4F8EF7" stroke-width="2.5"/>
+            <path d="M9 12l2 2 4-4" stroke="#4F8EF7" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:#64748b;font-weight:500">Precisión</div>
+          <div style="font-size:.85rem;color:#0F172A;font-weight:700">97.3% de exactitud</div>
+        </div>
+      </div>
+
+      <div class="mockup-window">
+        <div class="mockup-bar">
+          <div class="mockup-dot r"></div>
+          <div class="mockup-dot y"></div>
+          <div class="mockup-dot g"></div>
+          <div class="mockup-title-bar"><span>saau.app · Sesión en vivo</span></div>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-header">
+            <div class="mockup-header-left">Transcripción en vivo</div>
+            <div class="live-badge"><div class="live-dot"></div>EN VIVO</div>
+          </div>
+          <div class="transcript-area" id="transcriptArea">
+            <div class="transcript-line">
+              <span class="ts">09:12</span>
+              <span class="speaker">Dr. García:</span>
+              La derivada de una función representa la tasa de cambio instantánea...
+            </div>
+            <div class="transcript-line">
+              <span class="ts">09:13</span>
+              <span class="speaker">Dr. García:</span>
+              Formalmente, esto se expresa como el límite cuando Δx tiende a cero...
+            </div>
+            <div class="transcript-line" id="activeLine">
+              <span class="ts">09:13</span>
+              <span class="speaker">Dr. García:</span>
+              <span id="typingText"></span><span class="cursor"></span>
+            </div>
+          </div>
+          <div class="mockup-footer">
+            <input class="mockup-input" type="text" placeholder="Escribe una pregunta al docente...">
+            <button class="mockup-send">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badge 2 -->
+      <div class="hero-badge b2">
+        <div class="ico green">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#2db9a3" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:#64748b;font-weight:500">Procesado con</div>
+          <div style="font-size:.85rem;color:#0F172A;font-weight:700">NLP + Speech AI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-label reveal">El problema real</div>
+  <h2 class="section-title reveal reveal-delay-1">Una brecha que no debería existir.</h2>
+  <p class="section-sub reveal reveal-delay-2">Los estudiantes con discapacidad auditiva enfrentan obstáculos sistemáticos que afectan su rendimiento, autonomía y permanencia en la universidad.</p>
+
+  <div class="before-after">
+    <div class="ba-col">
+      <div class="ba-heading before">Sin SAAU</div>
+
+      <div class="ba-item neg reveal">
+        <div class="ba-icon neg">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        El docente habla rápido y el estudiante no puede seguir el ritmo
+      </div>
+      <div class="ba-item neg reveal reveal-delay-1">
+        <div class="ba-icon neg">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        Imposible tomar apuntes y atender al intérprete al mismo tiempo
+      </div>
+      <div class="ba-item neg reveal reveal-delay-2">
+        <div class="ba-icon neg">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        Tecnicismos académicos sin contexto ni explicación adicional
+      </div>
+      <div class="ba-item neg reveal reveal-delay-3">
+        <div class="ba-icon neg">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        Riesgo real de rezago, bajo rendimiento y deserción escolar
+      </div>
+    </div>
+
+    <div class="ba-divider">
+      <div class="ba-divider-line"></div>
+      <div class="ba-divider-circle">→</div>
+      <div class="ba-divider-line"></div>
+    </div>
+
+    <div class="ba-col">
+      <div class="ba-heading after">Con SAAU</div>
+
+      <div class="ba-item pos reveal">
+        <div class="ba-icon pos">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="#2db9a3" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        Transcripción en tiempo real sincronizada con el ritmo del docente
+      </div>
+      <div class="ba-item pos reveal reveal-delay-1">
+        <div class="ba-icon pos">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="#2db9a3" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        Apuntes automáticos organizados listos para exportar
+      </div>
+      <div class="ba-item pos reveal reveal-delay-2">
+        <div class="ba-icon pos">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="#2db9a3" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        Canal de preguntas directo al docente dentro de la sesión
+      </div>
+      <div class="ba-item pos reveal reveal-delay-3">
+        <div class="ba-icon pos">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" stroke="#2db9a3" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        Autonomía académica real e igualdad de condiciones
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="section-label">Impacto en números</div>
+  <h2 class="section-title reveal">Diseñado para escalar.</h2>
+  <br><br>
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-value" data-target="97">0</span>
+      <div class="stat-label">Precisión <span style="font-size:.75rem">%</span></div>
+      <div class="stat-desc">En transcripción de audio académico</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-value" data-target="3">0</span>
+      <div class="stat-label">Roles <span style="font-size:.75rem">cubiertos</span></div>
+      <div class="stat-desc">Estudiante, Docente, Administrador</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-value" style="font-size:3.5rem;letter-spacing:-1px" data-static="24/7">0</span>
+      <div class="stat-label">Disponibilidad</div>
+      <div class="stat-desc">Clases presenciales y virtuales</div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT EXPERIENCE -->
+<section id="student-exp">
+  <div class="exp-right">
+    <div class="section-label reveal">Experiencia del estudiante</div>
+    <h2 class="section-title reveal reveal-delay-1">Todo lo que necesitas,<br>en una sola pantalla.</h2>
+    <p class="section-sub reveal reveal-delay-2">Desde la transcripción en vivo hasta el historial de sesiones y la exportación de apuntes, SAAU acompaña cada momento del aprendizaje.</p>
+
+    <div class="exp-steps">
+      <div class="exp-step active" data-tab="transcript" onclick="switchTab(this,'transcript')">
+        <div class="exp-step-num">1</div>
+        <div class="exp-step-text">
+          <h4>Transcripción en tiempo real</h4>
+          <p>El audio del docente se convierte en texto al instante, con identificación del hablante y marca de tiempo.</p>
+        </div>
+      </div>
+      <div class="exp-step" data-tab="chat" onclick="switchTab(this,'chat')">
+        <div class="exp-step-num">2</div>
+        <div class="exp-step-text">
+          <h4>Chat con el docente</h4>
+          <p>Pregunta en silencio sin interrumpir la clase. El docente responde directamente desde su panel.</p>
+        </div>
+      </div>
+      <div class="exp-step" data-tab="history" onclick="switchTab(this,'history')">
+        <div class="exp-step-num">3</div>
+        <div class="exp-step-text">
+          <h4>Historial de clases</h4>
+          <p>Accede a todas las sesiones pasadas ordenadas por materia, fecha y duración.</p>
+        </div>
+      </div>
+      <div class="exp-step" data-tab="export" onclick="switchTab(this,'export')">
+        <div class="exp-step-num">4</div>
+        <div class="exp-step-text">
+          <h4>Exportación de apuntes</h4>
+          <p>Descarga la transcripción completa en PDF, DOCX o TXT con un solo toque.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-wrap reveal">
+    <div class="phone-device">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-screen-header">
+          <span>SAAU</span>
+          <span class="status">● En vivo</span>
+        </div>
+        <div class="phone-tab-bar">
+          <button class="phone-tab active" onclick="phoneTab(this,'pt-transcript')">Transcripción</button>
+          <button class="phone-tab" onclick="phoneTab(this,'pt-chat')">Chat</button>
+          <button class="phone-tab" onclick="phoneTab(this,'pt-history')">Historial</button>
+          <button class="phone-tab" onclick="phoneTab(this,'pt-export')">Exportar</button>
+        </div>
+
+        <!-- Transcript -->
+        <div class="phone-content active" id="pt-transcript">
+          <div class="phone-transcript-line"><span class="sp">Dr.</span><span>La segunda ley de Newton establece que F = ma, donde F es la fuerza neta aplicada...</span></div>
+          <div class="phone-transcript-line"><span class="sp">Dr.</span><span>Este principio es fundamental para entender el movimiento en sistemas de referencia inercial.</span></div>
+          <div class="phone-transcript-line"><span class="sp">Dr.</span><span>Si la masa permanece constante, la aceleración es directamente proporcional a la fuerza...</span></div>
+          <div class="phone-transcript-line"><span class="sp">Dr.</span><span id="phoneLiveText"></span><span class="cursor"></span></div>
+        </div>
+
+        <!-- Chat -->
+        <div class="phone-content" id="pt-chat">
+          <div class="phone-chat-msg">
+            <div class="who">Tú · 09:15</div>
+            <div class="bubble recv">¿Puede explicar el ejemplo de la página 24?</div>
+          </div>
+          <div class="phone-chat-msg sent">
+            <div class="who" style="text-align:right">Dr. García · 09:17</div>
+            <div class="bubble sent">Claro, en ese caso la fuerza de fricción es despreciable por la superficie lisa.</div>
+          </div>
+          <div class="phone-chat-msg">
+            <div class="who">Tú · 09:18</div>
+            <div class="bubble recv">Entendido, ¿y si la masa varía?</div>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="phone-content" id="pt-history">
+          <div class="phone-history-item">
+            <div class="date">Hoy · Física II</div>
+            <div class="subject">Leyes de Newton y dinámica</div>
+            <div class="dur">1h 23min · 2,847 palabras</div>
+          </div>
+          <div class="phone-history-item">
+            <div class="date">Lun 12 · Cálculo III</div>
+            <div class="subject">Integrales de línea y superficie</div>
+            <div class="dur">58min · 1,640 palabras</div>
+          </div>
+          <div class="phone-history-item">
+            <div class="date">Vie 08 · Álgebra Lineal</div>
+            <div class="subject">Transformaciones lineales</div>
+            <div class="dur">1h 05min · 1,980 palabras</div>
+          </div>
+        </div>
+
+        <!-- Export -->
+        <div class="phone-content" id="pt-export">
+          <div style="font-size:.72rem;color:var(--muted);margin-bottom:.6rem;font-weight:600">Sesión: Física II · Hoy</div>
+          <div class="phone-export-item">
+            <span class="ext">PDF</span>
+            <span class="fname">fisica-ii-newton.pdf</span>
+            <button class="phone-export-btn">↓</button>
+          </div>
+          <div class="phone-export-item">
+            <span class="ext">DOCX</span>
+            <span class="fname">fisica-ii-newton.docx</span>
+            <button class="phone-export-btn">↓</button>
+          </div>
+          <div class="phone-export-item">
+            <span class="ext">TXT</span>
+            <span class="fname">fisica-ii-newton.txt</span>
+            <button class="phone-export-btn">↓</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem">
+  <div class="section-label reveal">Arquitectura del sistema</div>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center">Un ecosistema conectado.</h2>
+  <p class="section-sub reveal reveal-delay-2" style="margin: 0 auto; text-align:center">Tres roles, un motor de inteligencia y una base de datos robusta trabajando en sincronía.</p>
+
+  <div class="eco-diagram reveal">
+    <!-- SVG connection lines -->
+    <svg class="eco-svg" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <circle cx="4" cy="4" r="2" fill="#4F8EF7" opacity=".5"/>
+        </marker>
+      </defs>
+      <!-- Lines to center -->
+      <line x1="105" y1="80"  x2="260" y2="220" stroke="#4F8EF7" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35" marker-end="url(#arr)"/>
+      <line x1="490" y1="80"  x2="340" y2="220" stroke="#4F8EF7" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35" marker-end="url(#arr)"/>
+      <line x1="105" y1="420" x2="260" y2="300" stroke="#7AD3C2" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35" marker-end="url(#arr)"/>
+      <line x1="490" y1="420" x2="340" y2="300" stroke="#7AD3C2" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35" marker-end="url(#arr)"/>
+      <line x1="300" y1="420" x2="300" y2="310" stroke="#76B6FF" stroke-width="1.5" stroke-dasharray="5,4" opacity=".35" marker-end="url(#arr)"/>
+    </svg>
+
+    <!-- Nodes: positions by absolute -->
+    <div class="eco-node" style="left:30px;top:50px;">
+      <div class="node-ico" style="background:var(--celeste)">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="#4F8EF7" stroke-width="2"/><path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      Estudiante
+    </div>
+    <div class="eco-node" style="right:30px;top:50px;">
+      <div class="node-ico" style="background:rgba(122,211,194,.15)">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#2db9a3" stroke-width="2"/><path d="M8 10h8M8 14h5" stroke="#2db9a3" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      Docente
+    </div>
+    <div class="eco-node center">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" style="margin-right:.5rem"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="2"/></svg>
+      Motor SAAU
+    </div>
+    <div class="eco-node" style="left:30px;bottom:60px;">
+      <div class="node-ico" style="background:rgba(79,142,247,.1)">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" stroke="#4F8EF7" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      Administrador
+    </div>
+    <div class="eco-node" style="right:30px;bottom:60px;">
+      <div class="node-ico" style="background:rgba(122,211,194,.15)">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="9" ry="4" stroke="#2db9a3" stroke-width="2"/><path d="M3 7v5c0 2.21 4.03 4 9 4s9-1.79 9-4V7" stroke="#2db9a3" stroke-width="2"/><path d="M3 12v5c0 2.21 4.03 4 9 4s9-1.79 9-4v-5" stroke="#2db9a3" stroke-width="2"/></svg>
+      </div>
+      PostgreSQL
+    </div>
+    <div class="eco-node" style="left:50%;bottom:40px;transform:translateX(-50%)">
+      <div class="node-ico" style="background:rgba(79,142,247,.1)">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/><path d="M18 2v6h6" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      NLP + Speech AI
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" style="text-align:center;">
+  <div class="section-label reveal">Stack tecnológico</div>
+  <h2 class="section-title reveal reveal-delay-1">Construido para el futuro.</h2>
+  <p class="section-sub reveal reveal-delay-2" style="margin:0 auto">Cada capa del stack fue elegida por rendimiento, escalabilidad y facilidad de mantenimiento.</p>
+
+  <div class="arch-timeline reveal">
+    <div class="arch-line"></div>
+
+    <div class="arch-step">
+      <div class="arch-dot">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#4F8EF7" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 17l10 5 10-5" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M2 12l10 5 10-5" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="arch-info" style="text-align:left">
+        <h4>Flutter + Dart</h4>
+        <p>Interfaz multiplataforma con alto contraste, modo oscuro y soporte de accesibilidad visual nativo.</p>
+        <span class="arch-tag">iOS</span>
+        <span class="arch-tag">Android</span>
+        <span class="arch-tag">Web</span>
+      </div>
+    </div>
+
+    <div class="arch-step">
+      <div class="arch-dot">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" stroke="#7AD3C2" stroke-width="2"/>
+          <path d="M12 8v4l3 3" stroke="#7AD3C2" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="arch-info" style="text-align:left">
+        <h4>Go + Gin</h4>
+        <p>Backend de alta concurrencia para gestionar sesiones en tiempo real con baja latencia.</p>
+        <span class="arch-tag">REST API</span>
+        <span class="arch-tag">WebSocket</span>
+        <span class="arch-tag">JWT Auth</span>
+      </div>
+    </div>
+
+    <div class="arch-step">
+      <div class="arch-dot">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="#76B6FF" stroke-width="2"/>
+          <path d="M8 12h8M12 8v8" stroke="#76B6FF" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="arch-info" style="text-align:left">
+        <h4>Python + FastAPI</h4>
+        <p>Microservicio de inteligencia artificial para procesamiento de lenguaje natural y transcripción.</p>
+        <span class="arch-tag">FastAPI</span>
+        <span class="arch-tag">NLP</span>
+        <span class="arch-tag">Async</span>
+      </div>
+    </div>
+
+    <div class="arch-step">
+      <div class="arch-dot">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" stroke="#4F8EF7" stroke-width="2"/>
+          <path d="M12 6v6l4 2" stroke="#4F8EF7" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="arch-info" style="text-align:left">
+        <h4>Speech-to-Text + NLP</h4>
+        <p>Reconocimiento de voz con modelos entrenados en vocabulario académico en español.</p>
+        <span class="arch-tag">Tiempo real</span>
+        <span class="arch-tag">Multilenguaje</span>
+        <span class="arch-tag">Contexto</span>
+      </div>
+    </div>
+
+    <div class="arch-step">
+      <div class="arch-dot">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="7" rx="9" ry="4" stroke="#2db9a3" stroke-width="2"/>
+          <path d="M3 7v10c0 2.21 4.03 4 9 4s9-1.79 9-4V7" stroke="#2db9a3" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="arch-info" style="text-align:left">
+        <h4>PostgreSQL</h4>
+        <p>Base de datos relacional robusta para almacenar sesiones, usuarios, transcripciones y métricas.</p>
+        <span class="arch-tag">Relacional</span>
+        <span class="arch-tag">ACID</span>
+        <span class="arch-tag">Escalable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-intro">
+    <div class="section-label reveal">Funcionalidades</div>
+    <h2 class="section-title reveal reveal-delay-1">Un rol para cada actor.</h2>
+    <p class="section-sub reveal reveal-delay-2">SAAU está diseñado con tres perfiles diferenciados, cada uno con las herramientas exactas que necesita.</p>
+  </div>
+
+  <div class="accordion-group reveal">
+
+    <div class="accordion-item open">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <div class="accordion-header-left">
+          <span class="accordion-num">01</span>
+          <span class="accordion-title">Estudiante con discapacidad auditiva</span>
+        </div>
+        <div class="accordion-arrow">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#4F8EF7" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <div class="feature-pill">Transcripción en tiempo real</div>
+          <div class="feature-pill">Chat con el docente</div>
+          <div class="feature-pill">Historial de clases</div>
+          <div class="feature-pill">Organización de apuntes</div>
+          <div class="feature-pill">Exportar PDF, DOCX, TXT</div>
+          <div class="feature-pill">Modo oscuro</div>
+          <div class="feature-pill">Alto contraste</div>
+          <div class="feature-pill">Accesibilidad visual</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <div class="accordion-header-left">
+          <span class="accordion-num">02</span>
+          <span class="accordion-title">Docente</span>
+        </div>
+        <div class="accordion-arrow">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#4F8EF7" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <div class="feature-pill">Gestión de sesiones</div>
+          <div class="feature-pill">Iniciar / detener captura</div>
+          <div class="feature-pill">Responder preguntas</div>
+          <div class="feature-pill">Historial de clases</div>
+          <div class="feature-pill">Panel de control</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header" onclick="toggleAccordion(this)">
+        <div class="accordion-header-left">
+          <span class="accordion-num">03</span>
+          <span class="accordion-title">Administrador institucional</span>
+        </div>
+        <div class="accordion-arrow">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#4F8EF7" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <div class="feature-pill">Dashboard institucional</div>
+          <div class="feature-pill">Métricas del sistema</div>
+          <div class="feature-pill">Gestión académica</div>
+          <div class="feature-pill">Monitoreo de usuarios</div>
+          <div class="feature-pill">Reportes de accesibilidad</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="impact-inner">
+    <div class="impact-label">Nuestra filosofía</div>
+    <h2 class="impact-title">
+      <span class="light">No adaptamos al estudiante.</span>
+      <span>Adaptamos la educación.</span>
+    </h2>
+    <p class="impact-sub">
+      SAAU no es una herramienta de compensación. Es una transformación del aula universitaria para que ningún estudiante quede atrás por una barrera que la tecnología puede eliminar hoy.
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="cta-title reveal">¿Listo para transformar<br>el aula universitaria?</h2>
+  <p class="cta-sub reveal reveal-delay-1">SAAU está en desarrollo activo. Únete al proyecto y sé parte del cambio.</p>
+  <div class="cta-actions reveal reveal-delay-2">
+    <button class="btn-primary">Explorar la demo</button>
+    <button class="btn-ghost">Ver el código fuente →</button>
+  </div>
+  <div class="cta-chips reveal reveal-delay-3">
+    <span class="cta-chip">Flutter + Dart</span>
+    <span class="cta-chip">Go + Gin</span>
+    <span class="cta-chip">Python FastAPI</span>
+    <span class="cta-chip">PostgreSQL</span>
+    <span class="cta-chip">NLP · Speech AI</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">S<span>A</span>AU</div>
+  <div>Sistema de Apoyo al Proceso de Enseñanza-Aprendizaje · Proyecto Universitario 2025</div>
+  <div>Diseñado con propósito.</div>
+</footer>
+
+<script>
+/* ── Typing effect hero ── */
+const sentences = [
+  "Cuando Δx tiende a cero, obtenemos la derivada exacta...",
+  "Este resultado es conocido como el teorema fundamental...",
+  "En la práctica, usamos esta propiedad para optimizar funciones...",
+];
+let si = 0, ci = 0, deleting = false;
+const el = document.getElementById('typingText');
+function type() {
+  const s = sentences[si];
+  if (!deleting) {
+    el.textContent = s.slice(0, ++ci);
+    if (ci === s.length) { deleting = true; setTimeout(type, 2200); return; }
+  } else {
+    el.textContent = s.slice(0, --ci);
+    if (ci === 0) { deleting = false; si = (si + 1) % sentences.length; setTimeout(type, 400); return; }
+  }
+  setTimeout(type, deleting ? 25 : 42);
+}
+type();
+
+/* Phone typing */
+const phoneSentences = [
+  "Entonces la aceleración resultante es 9.8 m/s²...",
+  "Para el siguiente ejercicio, tomemos m = 5 kg...",
+  "Recuerden que este resultado es válido en vacío...",
+];
+let psi = 0, pci = 0, pDel = false;
+const pel = document.getElementById('phoneLiveText');
+function phoneType() {
+  if (!pel) return;
+  const s = phoneSentences[psi];
+  if (!pDel) {
+    pel.textContent = s.slice(0, ++pci);
+    if (pci === s.length) { pDel = true; setTimeout(phoneType, 2000); return; }
+  } else {
+    pel.textContent = s.slice(0, --pci);
+    if (pci === 0) { pDel = false; psi = (psi + 1) % phoneSentences.length; setTimeout(phoneType, 300); return; }
+  }
+  setTimeout(phoneType, pDel ? 20 : 40);
+}
+phoneType();
+
+/* ── Scroll reveal ── */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+/* ── Animated counters ── */
+const statEls = document.querySelectorAll('.stat-value');
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      if (el.dataset.static) { el.textContent = el.dataset.static; cio.unobserve(el); return; }
+      const target = +el.dataset.target;
+      let cur = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = cur + (el.dataset.suffix || '');
+        if (cur >= target) clearInterval(timer);
+      }, 20);
+      cio.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statEls.forEach(el => cio.observe(el));
+
+/* ── Accordion ── */
+function toggleAccordion(btn) {
+  const item = btn.closest('.accordion-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ── Phone tabs ── */
+function phoneTab(btn, id) {
+  document.querySelectorAll('.phone-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.phone-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+/* ── Exp steps phone sync ── */
+function switchTab(step, tab) {
+  document.querySelectorAll('.exp-step').forEach(s => s.classList.remove('active'));
+  step.classList.add('active');
+  const tabMap = { transcript:'pt-transcript', chat:'pt-chat', history:'pt-history', export:'pt-export' };
+  const tabLabel = { transcript:'Transcripción', chat:'Chat', history:'Historial', export:'Exportar' };
+  const tabId = tabMap[tab];
+  document.querySelectorAll('.phone-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.phone-tab').forEach(b => {
+    b.classList.remove('active');
+    if (b.textContent.trim() === tabLabel[tab]) b.classList.add('active');
+  });
+  if (document.getElementById(tabId)) document.getElementById(tabId).classList.add('active');
+}
+
+/* ── Scroll progress bar ── */
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progressBar').style.width = (window.scrollY / h * 100) + '%';
+});
+</script>
+</body>
+</html>
